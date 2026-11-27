@@ -1,0 +1,58 @@
+name: HRP Sentinel release candidate evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'extra/hrp-license-inventory.mjs'
+      - '.github/workflows/hrp-release-candidate.yml'
+      - 'public/hrp-reports/**'
+      - 'src/**'
+      - 'package*.json'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Reporting tests
+        run: node --test test/hrp-sentinel-sla.test.mjs
+      - name: Inventory locked dependencies
+        run: node extra/hrp-license-inventory.mjs
+      - name: Install pinned dependencies
+        run: npm ci --no-fund
+        env:
+          PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: '1'
+      - name: Compile branded frontend
+        run: npm run build
+      - name: Verify branded report assets and generate integrity evidence
+        run: |
+          test -s dist/hrp-reports/index.html
+          test -s dist/hrp-reports/sla.mjs
+          test -s dist/hrp-sentinel.svg
+          grep -q 'HRP Sentinel' dist/index.html
+          git rev-parse HEAD > hrp-release-evidence/source-commit.txt
+          cp LICENSE hrp-release-evidence/upstream-LICENSE.txt
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > hrp-release-evidence/frontend-sha256.txt
+      - name: Dependency security audit (report only; not a clearance)
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p hrp-release-evidence
+          set +e
+          npm audit --omit=dev --json > hrp-release-evidence/npm-audit.json
+          echo $? > hrp-release-evidence/npm-audit-exit-code.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hrp-release-evidence
+          path: hrp-release-evidence/
+          if-no-files-found: error
+          retention-days: 14

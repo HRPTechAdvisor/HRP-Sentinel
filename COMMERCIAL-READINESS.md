@@ -11,3 +11,6 @@ Branded dashboard header, manifest, icon and independent local SLA report tool w
 - Start with one dedicated instance per customer. No shared multi-tenant service until isolation is independently validated. Restrict network egress and monitor targets; avoid exposing internal/private endpoints without explicit authorization.
 - Local reporting accepts explicit JSON observations only, not live monitor history; validate data provenance and retention before making any contractual SLA claims.
 - Set up customer terms, privacy and support policy, billing and refund processes before charging. No production readiness or guaranteed profitability claimed.
+
+## Release evidence automation
+The five local SLA tests passed in GitHub Actions run 46082348934. CodeQL run 46082348998 succeeded; this is not proof that the service is secure. The new release candidate workflow checks the branded frontend build, generates a lockfile dependency inventory and hashes, and records the npm audit result. The security audit is evidence, not an automatic pass. No installer, public server or paid release is produced. Eleven lockfile entries lack license metadata at the current baseline; others require actual license/notice review. A complete asset and dependency audit remains mandatory.
