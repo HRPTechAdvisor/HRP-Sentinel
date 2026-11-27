@@ -1,3 +1,10 @@
+# HRP Sentinel — development preview
+HRPTechAdvisor · Sean J. Smith · DJTP · The Real Established Portal
+
+Independent MIT-licensed Uptime Kuma derivative. Includes a local JSON SLA report calculator linked from the signed-in dashboard. See [commercial readiness](COMMERCIAL-READINESS.md) for limitations, testing and release gates. The original monitoring engine and its credits are retained below.
+
+---
+
 <div align="center" width="100%">
     <img src="./public/icon.svg" width="128" alt="Uptime Kuma Logo" />
 </div>

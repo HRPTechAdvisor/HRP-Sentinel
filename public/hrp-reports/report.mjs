@@ -1,0 +1,10 @@
+import {report} from './sla.mjs';
+const $=id=>document.getElementById(id);
+let current=null;
+const example={start:'2026-01-01T00:00:00Z',end:'2026-01-01T01:00:00Z',target:99.9,intervals:[{start:'2026-01-01T00:00:00Z',end:'2026-01-01T00:30:00Z',status:'up'}]};
+const clear=()=>{current=null;$('download').disabled=true;$('result').textContent='No report calculated.'};
+$('input').addEventListener('input',clear);
+$('example').onclick=()=>{$('input').value=JSON.stringify(example,null,2);clear()};
+$('file').onchange=async()=>{clear();try{const f=$('file').files[0];if(!f)return;if(f.size>2000000)throw Error('File too large');$('input').value=await f.text()}catch(e){$('result').textContent=e.message}};
+$('calculate').onclick=()=>{clear();try{const raw=$('input').value;if(raw.length>2000000)throw Error('Input too large');current=report(JSON.parse(raw));$('result').textContent=JSON.stringify(current,null,2);$('download').disabled=false}catch(e){$('result').textContent=e.message}};
+$('download').onclick=()=>{if(!current)return;const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='hrp-sentinel-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};

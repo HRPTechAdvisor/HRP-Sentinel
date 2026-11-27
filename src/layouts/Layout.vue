@@ -18,8 +18,8 @@
                 to="/dashboard"
                 class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none"
             >
-                <object class="bi me-2 ms-4" width="40" height="40" data="/icon.svg" />
-                <span class="fs-4 title">{{ $t("Uptime Kuma") }}</span>
+                <object class="bi me-2 ms-4" width="40" height="40" data="/hrp-sentinel.svg" />
+                <span class="fs-4 title">HRP Sentinel</span>
             </router-link>
 
             <a
@@ -120,11 +120,12 @@
         <!-- Mobile header -->
         <header v-else class="d-flex flex-wrap justify-content-center pt-2 pb-2 mb-3">
             <router-link to="/dashboard" class="d-flex align-items-center text-dark text-decoration-none">
-                <object class="bi" width="40" height="40" data="/icon.svg" />
-                <span class="fs-4 title ms-2">Uptime Kuma</span>
+                <object class="bi" width="40" height="40" data="/hrp-sentinel.svg" />
+                <span class="fs-4 title ms-2">HRP Sentinel</span>
             </router-link>
         </header>
 
+        <div class="container mb-3" v-if="$root.loggedIn"><a href="/hrp-reports/index.html" target="_blank" rel="noopener" class="btn btn-outline-primary">SLA Reports</a><small class="ms-2">HRPTechAdvisor · Sean J. Smith</small></div>
         <main>
             <router-view v-if="$root.loggedIn" />
             <Login v-if="!$root.loggedIn && $root.allowLoginDialog" />

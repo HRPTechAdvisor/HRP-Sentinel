@@ -1,21 +1,17 @@
 {
-    "name": "Uptime Kuma",
-    "short_name": "Uptime Kuma",
-    "description": "An easy-to-use self-hosted monitoring tool.",
-    "theme_color": "#5cdd8b",
+    "name": "HRP Sentinel",
+    "short_name": "HRP Sentinel",
+    "description": "Infrastructure monitoring by HRPTechAdvisor, based on Uptime Kuma",
+    "theme_color": "#39efb5",
     "start_url": "/",
     "background_color": "#fff",
     "display": "standalone",
     "icons": [
         {
-            "src": "icon-192x192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "icon-512x512.png",
-            "sizes": "512x512",
-            "type": "image/png"
+            "src": "hrp-sentinel.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
         }
     ],
     "shortcuts": [
@@ -26,9 +22,10 @@
             "url": "/dashboard",
             "icons": [
                 {
-                    "src": "icon-192x192.png",
-                    "sizes": "192x192",
-                    "type": "image/png"
+                    "src": "hrp-sentinel.svg",
+                    "sizes": "any",
+                    "type": "image/svg+xml",
+                    "purpose": "any"
                 }
             ]
         },
@@ -39,9 +36,10 @@
             "url": "/add",
             "icons": [
                 {
-                    "src": "icon-192x192.png",
-                    "sizes": "192x192",
-                    "type": "image/png"
+                    "src": "hrp-sentinel.svg",
+                    "sizes": "any",
+                    "type": "image/svg+xml",
+                    "purpose": "any"
                 }
             ]
         },
@@ -52,9 +50,10 @@
             "url": "/list",
             "icons": [
                 {
-                    "src": "icon-192x192.png",
-                    "sizes": "192x192",
-                    "type": "image/png"
+                    "src": "hrp-sentinel.svg",
+                    "sizes": "any",
+                    "type": "image/svg+xml",
+                    "purpose": "any"
                 }
             ]
         },
@@ -65,9 +64,10 @@
             "url": "/settings",
             "icons": [
                 {
-                    "src": "icon-192x192.png",
-                    "sizes": "192x192",
-                    "type": "image/png"
+                    "src": "hrp-sentinel.svg",
+                    "sizes": "any",
+                    "type": "image/svg+xml",
+                    "purpose": "any"
                 }
             ]
         },
@@ -78,9 +78,10 @@
             "url": "/maintenance",
             "icons": [
                 {
-                    "src": "icon-192x192.png",
-                    "sizes": "192x192",
-                    "type": "image/png"
+                    "src": "hrp-sentinel.svg",
+                    "sizes": "any",
+                    "type": "image/svg+xml",
+                    "purpose": "any"
                 }
             ]
         }
