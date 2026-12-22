@@ -7,3 +7,6 @@ test('missing evidence is not uptime',()=>{const r=report({start,end,intervals:[
 test('observed downtime',()=>{const r=report({start,end,intervals:[{start,end:mid,status:'up'},{start:mid,end,status:'down'}]});assert.equal(r.slaStatus,'missed');assert.equal(r.observedIncidentCount,1)});
 test('reject overlaps',()=>assert.throws(()=>report({start,end,intervals:[{start,end,status:'up'},{start,end:mid,status:'down'}]}),/Overlapping/));
 test('no evidence',()=>assert.equal(report({start,end,intervals:[]}).observedAvailabilityPercent,null));
+test('reject ambiguous or impossible timestamps',()=>{for(const bad of ['2026-01-01T00:00:00','2026-02-30T00:00:00Z','2026-01-01','2026-01-01T24:00:00Z',null]){assert.throws(()=>report({start:bad,end,intervals:[]}),/Invalid reporting/);assert.throws(()=>report({start,end,intervals:[{start:bad,end,status:'up'}]}),/Invalid interval/)}});
+test('explicit offset equivalent to UTC',()=>assert.equal(report({start,end,intervals:[{start:'2025-12-31T18:00:00-06:00',end,status:'up'}]}).coveragePercent,100));
+test('clip and merge contiguous downtime incidents',()=>{const r=report({start,end,intervals:[{start:'2025-12-31T23:00:00Z',end:mid,status:'down'},{start:mid,end:'2026-01-01T02:00:00Z',status:'down'}]});assert.equal(r.downMs,3600000);assert.equal(r.observedIncidentCount,1)});
